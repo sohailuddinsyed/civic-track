@@ -1,0 +1,39 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# .NET secrets
+appsettings.Production.json
+secrets.json
+
+# Test results & coverage
+TestResults/
+coverage/
+*.coveragexml
+*.coverage
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Environment
+.env
+.env.local

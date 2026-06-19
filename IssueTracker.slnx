@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IssueTracker.API/IssueTracker.API.csproj" />
+  <Project Path="IssueTracker.Tests/IssueTracker.Tests.csproj" />
+</Solution>
