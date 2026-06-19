@@ -22,6 +22,7 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 // ── Repositories & Services ───────────────────────────────────────────────────
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IIssueRepository, IssueRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 // ── JWT Authentication ────────────────────────────────────────────────────────
@@ -77,11 +78,12 @@ builder.Services.AddSwaggerGen(options =>
 // ── App ───────────────────────────────────────────────────────────────────────
 var app = builder.Build();
 
-// Apply EF Core migrations at startup
+// Apply EF Core migrations at startup and seed
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+    await DbSeeder.SeedAsync(db);
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
