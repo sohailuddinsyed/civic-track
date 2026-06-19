@@ -31,9 +31,10 @@ public class ExceptionHandlingMiddleware
     {
         var (statusCode, message) = exception switch
         {
-            NotFoundException nfe => (HttpStatusCode.NotFound, nfe.Message),
-            ConflictException ce => (HttpStatusCode.Conflict, ce.Message),
-            ForbiddenException fe => (HttpStatusCode.Forbidden, fe.Message),
+            NotFoundException nfe      => (HttpStatusCode.NotFound, nfe.Message),
+            ConflictException ce       => (HttpStatusCode.Conflict, ce.Message),
+            ForbiddenException fe      => (HttpStatusCode.Forbidden, fe.Message),
+            UnauthorizedException ue   => (HttpStatusCode.Unauthorized, ue.Message),
             _ => (HttpStatusCode.InternalServerError, "An unexpected error occurred.")
         };
 

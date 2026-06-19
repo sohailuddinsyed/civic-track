@@ -1,6 +1,8 @@
 using System.Text;
 using IssueTracker.API.Data;
 using IssueTracker.API.Middleware;
+using IssueTracker.API.Repositories;
+using IssueTracker.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -17,6 +19,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // ── AutoMapper ───────────────────────────────────────────────────────────────
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
+
+// ── Repositories & Services ───────────────────────────────────────────────────
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // ── JWT Authentication ────────────────────────────────────────────────────────
 var jwtKey = builder.Configuration["Jwt:Key"]
