@@ -11,7 +11,18 @@ public class MappingProfile : Profile
         CreateMap<User, UserProfileDto>();
 
         CreateMap<Issue, IssueDto>()
-            .ForMember(dest => dest.AssignedUsername,
-                opt => opt.MapFrom(src => src.AssignedUser != null ? src.AssignedUser.Username : null));
+            .ConstructUsing((src, ctx) => new IssueDto(
+                src.Id,
+                src.Title,
+                src.Description,
+                src.Status,
+                src.Priority,
+                src.AssignedUserId,
+                src.AssignedUser != null ? src.AssignedUser.Username : null,
+                src.CreatedByUserId,
+                src.CreatedAt,
+                src.UpdatedAt
+            ))
+            .ForAllMembers(opt => opt.Ignore());
     }
 }

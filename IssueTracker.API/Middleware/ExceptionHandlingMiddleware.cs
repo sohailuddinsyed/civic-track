@@ -35,6 +35,7 @@ public class ExceptionHandlingMiddleware
             ConflictException ce       => (HttpStatusCode.Conflict, ce.Message),
             ForbiddenException fe      => (HttpStatusCode.Forbidden, fe.Message),
             UnauthorizedException ue   => (HttpStatusCode.Unauthorized, ue.Message),
+            BadRequestException bre    => (HttpStatusCode.BadRequest, bre.Message),
             _ => (HttpStatusCode.InternalServerError, "An unexpected error occurred.")
         };
 
